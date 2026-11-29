@@ -1,12 +1,15 @@
 (ns app.q038
   (:require phel.string))
 
-(defn encode_cyclic [s]
+(defn- convert [s rule]
   (let [groups (partition-all 3 s)]
     (apply str (map #(if (= (count %) 3)
-                      (str (% 1) (% 2) (% 0))
+                      (apply str (% (rule 0)) (% (rule 1)) (% (rule 2)))
                       (apply str %))
                     groups)))) 
 
+(defn encode_cyclic [s]
+  (convert s [1 2 0]))
+
 (defn decode_cyclic [s]
-  )
+  (convert s [2 0 1]))

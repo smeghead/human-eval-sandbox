@@ -1,0 +1,47 @@
+(ns app.q039-test
+  (:require phel.test :refer [deftest is])
+  (:require app.q039 :as q))
+
+(def candidate q/prime_fib)
+
+(deftest test-fib
+  (is (= 1 (q/fib 0)))
+  (is (= 1 (q/fib 1)))
+  (is (= 2 (q/fib 2)))
+  (is (= 3 (q/fib 3)))
+  (is (= 5 (q/fib 4)))
+  (is (= 8 (q/fib 5)))
+  (is (= 13 (q/fib 6)))
+  (is (= 21 (q/fib 7)))
+  (is (= 34 (q/fib 8))))
+
+(deftest test-is-prime
+  (is (= false (q/is-prime 0)))
+  (is (= false (q/is-prime 1)))
+  (is (= true (q/is-prime 2)))
+  (is (= true (q/is-prime 3)))
+  (is (= false (q/is-prime 4))))
+
+(deftest test-check
+  (is (= 2 (candidate 1)))
+  (is (= 3 (candidate 2)))
+  (is (= 5 (candidate 3)))
+  (is (= 13 (candidate 4)))
+  (is (= 89 (candidate 5)))
+  (is (= 233 (candidate 6)))
+  (is (= 1597 (candidate 7)))
+  (is (= 28657 (candidate 8)))
+  (is (= 514229 (candidate 9)))
+  (is (= 433494437 (candidate 10))))
+
+# def check(candidate):
+#     assert candidate(1) == 2
+#     assert candidate(2) == 3
+#     assert candidate(3) == 5
+#     assert candidate(4) == 13
+#     assert candidate(5) == 89
+#     assert candidate(6) == 233
+#     assert candidate(7) == 1597
+#     assert candidate(8) == 28657
+#     assert candidate(9) == 514229
+#     assert candidate(10) == 433494437

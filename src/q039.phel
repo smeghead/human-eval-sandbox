@@ -1,0 +1,31 @@
+(ns app.q039
+  (:require phel.string))
+
+(defn ^:memoize fib [n]
+  (case n
+    0 1
+    1 1
+    (+ (fib (- n 2)) (fib (- n 1)))))
+    
+(defn ^:memoize is-prime [n]
+  (cond
+    (= n 0) false
+    (= n 1) false
+    (= n 2) true
+    (loop [i 2
+           till (ceil (sqrt n))]
+      (if (> i till)
+        true
+        (if (zero? (% n i))
+          false
+          (recur (inc i) till))))))
+
+(defn prime_fib [n]
+  (loop [i 0
+         j 0]
+    (let [nextval (fib i)]
+      (if (is-prime nextval)
+        (if (= (dec n) j)
+          nextval
+          (recur (inc i) (inc j)))
+        (recur (inc i) j)))))

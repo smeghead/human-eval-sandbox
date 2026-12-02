@@ -1,0 +1,35 @@
+(ns app.q040-test
+  (:require phel.test :refer [deftest is])
+  (:require app.q040 :as q))
+
+(def candidate q/triples_sum_to_zero)
+
+(deftest test-pick3-combinations
+  (is (= [[1 2 3]] (q/pick3-combinations [1 2 3])))
+  (is (= [[1 2 3] [1 2 4] [1 3 4] [2 3 4]] (q/pick3-combinations [1 2 3 4])))
+)
+
+(deftest test-check
+  (is (= false (candidate [1 3 5 0])))
+  (is (= false (candidate [1 3 5 -1])))
+  (is (= true (candidate [1 3 -2 1])))
+  (is (= false (candidate [1 2 3 7])))
+  (is (= false (candidate [1 2 5 7])))
+  (is (= true (candidate [2 4 -5 3 9 7])))
+  (is (= false (candidate [1])))
+  (is (= false (candidate [1 3 5 -100])))
+  (is (= false (candidate [100 3 5 -100]))))
+
+
+
+
+# def check(candidate):
+#     assert candidate([1, 3, 5, 0]) == False
+#     assert candidate([1, 3, 5, -1]) == False
+#     assert candidate([1, 3, -2, 1]) == True
+#     assert candidate([1, 2, 3, 7]) == False
+#     assert candidate([1, 2, 5, 7]) == False
+#     assert candidate([2, 4, -5, 3, 9, 7]) == True
+#     assert candidate([1]) == False
+#     assert candidate([1, 3, 5, -100]) == False
+#     assert candidate([100, 3, 5, -100]) == False

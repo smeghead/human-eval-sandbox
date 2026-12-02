@@ -1,0 +1,21 @@
+(ns app.q040
+  (:require phel.string))
+
+(defn pick3-rec [xs bag]
+  (if (empty? xs)
+    bag
+    (for [index :keys xs]
+      (let [e (get xs index)
+            rest-xs (concat (slice (doall xs) 0 index) (slice (doall xs) (inc index)))]
+        (if (= (count bag) 2)
+          (conj bag e)
+          (pick3-rec rest-xs (conj bag e)))))))
+
+
+(defn pick3-combinations [xs]
+  (let [combinations (pick3-rec xs [])
+        combinations (set (map #(sort %) (partition 3 (flatten combinations))))]
+    (vec combinations)))
+
+(defn triples_sum_to_zero [xs]
+  (some? #(zero? (sum %)) (pick3-combinations xs)))

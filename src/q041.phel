@@ -1,0 +1,6 @@
+(ns app.q041
+  (:require phel.string))
+
+(defn car_race_collision [n]
+  (* n n))
+

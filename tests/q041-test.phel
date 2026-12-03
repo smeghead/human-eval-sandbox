@@ -1,0 +1,19 @@
+(ns app.q041-test
+  (:require phel.test :refer [deftest is])
+  (:require app.q041 :as q))
+
+(def candidate q/car_race_collision)
+
+(deftest test-check
+  (is (= 4 (candidate 2)))
+  (is (= 9 (candidate 3)))
+  (is (= 16 (candidate 4)))
+  (is (= 64 (candidate 8)))
+  (is (= 100 (candidate 10))))
+
+# def check(candidate):
+#     assert candidate(2) == 4
+#     assert candidate(3) == 9
+#     assert candidate(4) == 16
+#     assert candidate(8) == 64
+#     assert candidate(10) == 100

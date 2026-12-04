@@ -1,0 +1,29 @@
+(ns app.q043-test
+  (:require phel.test :refer [deftest is])
+  (:require app.q043 :as q))
+
+(def candidate q/pairs_sum_to_zero)
+
+(deftest test-check
+  (is (= false (candidate [1 3 5 0])))
+  (is (= false (candidate [1 3 -2 1])))
+  (is (= false (candidate [1 2 3 7])))
+  (is (= true (candidate [2 4 -5 3 5 7])))
+  (is (= true (candidate [0 0])))
+  (is (= false (candidate [1])))
+  (is (= true (candidate [-3 9 -1 3 2 30])))
+  (is (= true (candidate [-3 9 -1 3 2 31])))
+  (is (= false (candidate [-3 9 -1 4 2 30])))
+  (is (= false (candidate [-3 9 -1 4 2 31]))))
+
+# def check(candidate):
+#     assert candidate([1, 3, 5, 0]) == False
+#     assert candidate([1, 3, -2, 1]) == False
+#     assert candidate([1, 2, 3, 7]) == False
+#     assert candidate([2, 4, -5, 3, 5, 7]) == True
+#     assert candidate([1]) == False
+# 
+#     assert candidate([-3, 9, -1, 3, 2, 30]) == True
+#     assert candidate([-3, 9, -1, 3, 2, 31]) == True
+#     assert candidate([-3, 9, -1, 4, 2, 30]) == False
+#     assert candidate([-3, 9, -1, 4, 2, 31]) == False

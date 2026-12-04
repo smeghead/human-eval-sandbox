@@ -1,0 +1,13 @@
+(ns app.q043
+  (:require phel.string))
+
+(defn pairs_sum_to_zero [xs]
+  (loop [xs xs]
+    (if (empty? xs)
+      false
+      (let [e (first xs)
+            x (rest xs)]
+        (if (find #(= (* e -1) %) x)
+          true
+          (recur x))))))
+

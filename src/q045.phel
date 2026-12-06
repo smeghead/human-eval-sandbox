@@ -1,0 +1,5 @@
+(ns app.q045
+  (:require phel.string))
+
+(defn triangle_area [side height]
+  (float (/ (* side height) 2)))

@@ -1,0 +1,12 @@
+(ns app.q044
+  (:require phel.string))
+
+(defn change_base [n base]
+  (loop [rest-n n
+         acc []]
+    (if (zero? rest-n)
+      (string/join "" (reverse acc))
+      (let [m (rem rest-n base)
+            d (floor (/ rest-n base))]
+        (recur d (conj acc m))))))
+

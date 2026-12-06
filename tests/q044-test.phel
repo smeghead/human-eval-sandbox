@@ -1,0 +1,25 @@
+(ns app.q044-test
+  (:require phel.test :refer [deftest is])
+  (:require app.q044 :as q))
+
+(def candidate q/change_base)
+
+(deftest test-check
+  (is (= "22" (candidate 8 3)))
+  (is (= "100" (candidate 9 3)))
+  (is (= "11101010" (candidate 234 2)))
+  (is (= "10000" (candidate 16 2)))
+  (is (= "1000" (candidate 8 2)))
+  (is (= "111" (candidate 7 2)))
+  (for [x :in (map #(+ % 2) (range 6))]
+    (is (= (str x) (candidate x (inc x))))))
+
+# def check(candidate):
+#     assert candidate(8, 3) == "22"
+#     assert candidate(9, 3) == "100"
+#     assert candidate(234, 2) == "11101010"
+#     assert candidate(16, 2) == "10000"
+#     assert candidate(8, 2) == "1000"
+#     assert candidate(7, 2) == "111"
+#     for x in range(2, 8):
+#         assert candidate(x, x + 1) == str(x)

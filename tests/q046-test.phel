@@ -1,0 +1,17 @@
+(ns app.q046-test
+  (:require phel.test :refer [deftest is])
+  (:require app.q046 :as q))
+
+(def candidate q/fib4)
+
+(deftest test-check
+  (is (= 4 (candidate 5)))
+  (is (= 28 (candidate 8)))
+  (is (= 104 (candidate 10)))
+  (is (= 386 (candidate 12))))
+
+# def check(candidate):
+#     assert candidate(5) == 4
+#     assert candidate(8) == 28
+#     assert candidate(10) == 104
+#     assert candidate(12) == 386

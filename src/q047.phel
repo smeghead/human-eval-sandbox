@@ -1,0 +1,10 @@
+(ns app.q047
+  (:require phel.string))
+
+(defn median [xs]
+  (let [xs (sort xs)
+        c (count xs)]
+    (if (even? c)
+      (let [small (dec (int (/ c 2)))]
+        (float (/ (sum (slice xs small 2)) 2)))
+      (xs (int (/ c 2))))))

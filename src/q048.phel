@@ -1,0 +1,5 @@
+(ns app.q048
+  (:require phel.string))
+
+(defn is_palindrome [s]
+  (= s (string/reverse s)))

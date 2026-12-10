@@ -1,0 +1,6 @@
+(ns app.q049
+  (:require phel.string))
+
+(defn modp [n p]
+  (let [a (reduce #(* %1 2) 1 (range n))]
+    (rem a p)))

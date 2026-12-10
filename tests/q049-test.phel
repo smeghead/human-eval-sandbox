@@ -1,0 +1,24 @@
+(ns app.q049-test
+  (:require phel.test :refer [deftest is])
+  (:require app.q049 :as q))
+
+(def candidate q/modp)
+
+(deftest test-check
+  (is (= 3 (candidate 3, 5)))
+  (is (= 2 (candidate 1101, 101)))
+  (is (= 1 (candidate 0, 101)))
+  (is (= 8 (candidate 3, 11)))
+  (is (= 1 (candidate 100, 101)))
+  (is (= 4 (candidate 30, 5)))
+  (is (= 3 (candidate 31, 5))))
+
+
+# def check(candidate):
+#     assert candidate(3, 5) == 3
+#     assert candidate(1101, 101) == 2
+#     assert candidate(0, 101) == 1
+#     assert candidate(3, 11) == 8
+#     assert candidate(100, 101) == 1
+#     assert candidate(30, 5) == 4
+#     assert candidate(31, 5) == 3

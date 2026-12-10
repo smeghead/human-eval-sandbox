@@ -1,0 +1,13 @@
+(ns app.q050
+  (:require phel.string))
+
+(defn shift [s n]
+  (apply str (map #(char (+ (rem (- (+ (php/ord %) n) (php/ord "a")) 26)
+                            (php/ord "a")))
+                  (string/chars s))))
+
+(defn encode_shift [s]
+  (shift s 5))
+
+(defn decode_shift [s]
+  (shift s 21))

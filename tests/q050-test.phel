@@ -1,0 +1,36 @@
+(ns app.q050-test
+  (:require phel.test :refer [deftest is])
+  (:require app.q050 :as q))
+
+(def candidate q/decode_shift)
+
+(deftest test-encode_shift
+  (is (= "f" (q/encode_shift "a")))
+  (is (= "e" (q/encode_shift "z")))
+  (is (= "fgh" (q/encode_shift "abc"))))
+
+(deftest test-decode_shift
+  (is (= "a" (q/decode_shift "f")))
+  (is (= "z" (q/decode_shift "e")))
+  (is (= "abc" (q/decode_shift "fgh"))))
+
+
+(def letters "abcdefghijklmnopqrstuvwxyz")
+
+(deftest test-check
+  (dotimes [_ 100]
+    (let [len (+ (rand-int 10) 10)
+          s (apply str (map #(get letters (rand-int 25)) (range len)))]
+      (is (= s (candidate(q/encode_shift s)))))))
+
+
+# def check(candidate):
+#     from random import randint, choice
+#     import copy
+#     import string
+# 
+#     letters = string.ascii_lowercase
+#     for _ in range(100):
+#         str = ''.join(choice(letters) for i in range(randint(10, 20)))
+#         encoded_str = encode_shift(str)
+#         assert candidate(copy.deepcopy(encoded_str)) == str

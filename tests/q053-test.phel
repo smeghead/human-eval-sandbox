@@ -1,0 +1,29 @@
+(ns app.q053-test
+  (:require phel.test :refer [deftest is])
+  (:require app.q053 :as q))
+
+(def candidate q/add)
+
+(deftest test-check
+  (is (= 1 (candidate 0 1)))
+  (is (= 1 (candidate 1 0)))
+  (is (= 5 (candidate 2 3)))
+  (is (= 12 (candidate 5 7)))
+  (is (= 12 (candidate 7 5)))
+  (dotimes [i 100]
+    (let [x (rand-int 1000)
+          y (rand-int 1000)]
+      (is (= (+ x y) (candidate x y))))))
+
+# def check(candidate):
+#     import random
+# 
+#     assert candidate(0, 1) == 1
+#     assert candidate(1, 0) == 1
+#     assert candidate(2, 3) == 5
+#     assert candidate(5, 7) == 12
+#     assert candidate(7, 5) == 12
+# 
+#     for i in range(100):
+#         x, y = random.randint(0, 1000), random.randint(0, 1000)
+#         assert candidate(x, y) == x + y

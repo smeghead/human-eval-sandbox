@@ -1,0 +1,5 @@
+(ns app.q051
+  (:require phel.string))
+
+(defn remove_vowels [s]
+  (apply str (remove #(contains-value? ["a" "i" "u" "e" "o"] (string/lower-case %)) (string/chars s))))

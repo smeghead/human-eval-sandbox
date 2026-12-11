@@ -1,0 +1,24 @@
+(ns app.q051-test
+  (:require phel.test :refer [deftest is])
+  (:require app.q051 :as q))
+
+(def candidate q/remove_vowels)
+
+(deftest test-check
+  (is (= "" (candidate "")))
+  (is (= "bcdf\nghjklm" (candidate "abcdef\nghijklm")))
+  (is (= "fdcb" (candidate "fedcba")))
+  (is (= ""(candidate "eeeee")))
+  (is (= "cB" (candidate "acBAA")))
+  (is (= "cB"(candidate "EcBOO")))
+  (is (= "ybcd" (candidate "ybcd"))))
+
+# def check(candidate):
+#     assert candidate('') == ''
+#     assert candidate("abcdef\nghijklm") == 'bcdf\nghjklm'
+#     assert candidate('fedcba') == 'fdcb'
+#     assert candidate('eeeee') == ''
+#     assert candidate('acBAA') == 'cB'
+#     assert candidate('EcBOO') == 'cB'
+#     assert candidate('ybcd') == 'ybcd'
+

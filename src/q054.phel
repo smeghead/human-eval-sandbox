@@ -1,0 +1,10 @@
+(ns app.q054
+  (:require phel.string))
+
+(defn- uni [s]
+  (reduce #(if (= (last %1) %2) %1 (conj %1 %2)) [] (sort (string/chars s))))
+
+(defn same_chars [s0 s1]
+  (let [u0 (uni s0)
+        u1 (uni s1)]
+    (= u0 u1)))

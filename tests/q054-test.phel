@@ -1,0 +1,25 @@
+(ns app.q054-test
+  (:require phel.test :refer [deftest is])
+  (:require app.q054 :as q))
+
+(def candidate q/same_chars)
+
+(deftest test-check
+  (is (= true (candidate "eabcdzzzz" "dddzzzzzzzddeddabc")))
+  (is (= true (candidate "abcd" "dddddddabc")))
+  (is (= true (candidate "dddddddabc" "abcd")))
+  (is (= false (candidate "eabcd" "dddddddabc")))
+  (is (= false (candidate "abcd" "dddddddabcf")))
+  (is (= false (candidate "eabcdzzzz" "dddzzzzzzzddddabc")))
+  (is (= false (candidate "aabb" "aaccc"))))
+
+
+# def check(candidate):
+#     assert candidate('eabcdzzzz', 'dddzzzzzzzddeddabc') == True
+#     assert candidate('abcd', 'dddddddabc') == True
+#     assert candidate('dddddddabc', 'abcd') == True
+#     assert candidate('eabcd', 'dddddddabc') == False
+#     assert candidate('abcd', 'dddddddabcf') == False
+#     assert candidate('eabcdzzzz', 'dddzzzzzzzddddabc') == False
+#     assert candidate('aabb', 'aaccc') == False
+

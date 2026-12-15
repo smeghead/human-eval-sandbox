@@ -1,0 +1,8 @@
+(ns app.q055
+  (:require phel.string))
+
+(defn fib [n]
+  (case n
+    1 1
+    2 1
+    (+ (fib (- n 2)) (fib (- n 1)))))

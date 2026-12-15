@@ -1,0 +1,13 @@
+(ns app.q056
+  (:require phel.string))
+
+(defn correct_bracketing [s]
+  (loop [rest-s s
+         depth 0]
+    (cond
+      (< depth 0) false
+      (empty? rest-s) (zero? depth)
+      (recur (string/subs rest-s 1)
+             (case (string/subs rest-s 0 1)
+               "<" (inc depth)
+               ">" (dec depth))))))

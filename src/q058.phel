@@ -1,0 +1,5 @@
+(ns app.q058
+  (:require phel.string))
+
+(defn common [l1 l2]
+  (sort (into [] (intersection (set l1) (set l2)))))

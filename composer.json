@@ -2,7 +2,7 @@
     "name": "smeghead/human-eval-sandbox",
     "type": "project",
     "require": {
-        "phel-lang/phel-lang": "^0.39.0"
+        "phel-lang/phel-lang": "^0.54.0"
     },
     "license": "MIT",
     "autoload": {

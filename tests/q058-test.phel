@@ -1,0 +1,17 @@
+(ns app.q058-test
+  (:require phel.test :refer [deftest is])
+  (:require app.q058 :as q))
+
+(def candidate q/common)
+
+(deftest test-check
+  (is (= [1 5 653] (candidate [1 4 3 34 653 2 5] [5 7 1 5 9 653 121])))
+  (is (= [2 3] (candidate [5 3 2 8] [3 2])))
+  (is (= [2 3 4] (candidate [4 3 2 8] [3 2 4])))
+  (is (= [] (candidate [4 3 2 8] []))))
+
+; def check(candidate):
+;     assert candidate([1, 4, 3, 34, 653, 2, 5], [5, 7, 1, 5, 9, 653, 121]) == [1, 5, 653]
+;     assert candidate([5, 3, 2, 8], [3, 2]) == [2, 3]
+;     assert candidate([4, 3, 2, 8], [3, 2, 4]) == [2, 3, 4]
+;     assert candidate([4, 3, 2, 8], []) == []

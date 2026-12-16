@@ -1,0 +1,14 @@
+(ns app.q057
+  (:require phel.string))
+
+(defn- posi? [n]
+  (>= n 0))
+
+(defn- nega? [n]
+  (<= n 0))
+
+(defn monotonic [l]
+  (let [diff (map #(- %2 %1) l (slice l 1))]
+    (or
+      (all? posi? diff)
+      (all? nega? diff))))

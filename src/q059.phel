@@ -1,0 +1,21 @@
+(ns app.q059
+  (:require phel.string))
+
+(defn ^:memoize is-prime [n]
+  (cond
+    (<= n 1) false
+    (and (> n 2) (even? n)) false
+    (loop [c (dec n)]
+      (if (< c 2)
+        true
+        (if (zero? (% n c))
+          false
+          (recur (dec c)))))))
+
+(defn largest_prime_factor [n]
+  (loop [i (inc (int (/ n 2)))]
+    (if (is-prime i)
+      (if (zero? (% n i))
+        i
+        (recur (dec i)))
+      (recur (dec i)))))

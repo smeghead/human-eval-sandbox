@@ -1,0 +1,28 @@
+(ns app.q059-test
+  (:require phel.test :refer [deftest is])
+  (:require app.q059 :as q))
+
+(def candidate q/largest_prime_factor)
+
+(deftest test-is-prime
+  (is (= false (q/is-prime 1)))
+  (is (= true (q/is-prime 2)))
+  (is (= true (q/is-prime 3)))
+  (is (= false (q/is-prime 4)))
+  (is (= true (q/is-prime 5)))
+  (is (= false (q/is-prime 6)))
+  (is (= true (q/is-prime 7))))
+
+(deftest test-check
+  (is (= 5 (candidate 15)))
+  (is (= 3 (candidate 27)))
+  (is (= 7 (candidate 63)))
+  (is (= 11 (candidate 330)))
+  (is (= 29 (candidate 13195))))
+
+;; def check(candidate):
+;;     assert candidate(15) == 5
+;;     assert candidate(27) == 3
+;;     assert candidate(63) == 7
+;;     assert candidate(330) == 11
+;;     assert candidate(13195) == 29

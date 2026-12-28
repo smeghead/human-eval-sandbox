@@ -1,0 +1,5 @@
+(ns app.q060
+  (:require phel.string))
+
+(defn sum_to_n [n]
+  (reduce + (range (inc n))))

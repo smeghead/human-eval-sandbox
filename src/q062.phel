@@ -1,0 +1,11 @@
+(ns app.q062
+  (:require phel.string))
+
+(defn derivative [xs]
+  (loop [rest-xs (rest xs)
+         p 1
+         acc []] 
+    (if (empty? rest-xs)
+      acc
+      (recur (rest rest-xs) (inc p) (conj acc (* p (first rest-xs)))))))
+

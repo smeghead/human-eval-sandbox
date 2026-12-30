@@ -1,0 +1,11 @@
+(ns app.q063
+  (:require phel.string))
+
+(defn fibfib [n]
+  (case n
+    0 0
+    1 0
+    2 1
+    (+ (fibfib (- n 1))
+       (fibfib (- n 2))
+       (fibfib (- n 3)))))

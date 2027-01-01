@@ -1,0 +1,8 @@
+(ns app.q064
+  (:require phel.string))
+
+(defn vowels_count [s]
+  (let [s (string/lower-case s)]
+    (+ (count (filter #(contains-value? ["a" "i" "u" "e" "o"] %) (string/chars s)))
+       (if (string/ends-with? s "y") 1 0))))
+

@@ -1,0 +1,29 @@
+(ns app.q064-test
+  (:require phel.test :refer [deftest is])
+  (:require app.q064 :as q))
+
+(def candidate q/vowels_count)
+
+
+(deftest test-check
+  (is (= 2 (candidate "abcde")))
+  (is (= 3 (candidate "Alone")))
+  (is (= 2 (candidate "key")))
+  (is (= 1 (candidate "bye")))
+  (is (= 2 (candidate "keY")))
+  (is (= 1 (candidate "bYe")))
+  (is (= 3 (candidate "ACEDY"))))
+
+;; def check(candidate):
+;; 
+;;     # Check some simple cases
+;;     assert candidate("abcde") == 2, "Test 1"
+;;     assert candidate("Alone") == 3, "Test 2"
+;;     assert candidate("key") == 2, "Test 3"
+;;     assert candidate("bye") == 1, "Test 4"
+;;     assert candidate("keY") == 2, "Test 5"
+;;     assert candidate("bYe") == 1, "Test 6"
+;;     assert candidate("ACEDY") == 3, "Test 7"
+;; 
+;;     # Check some edge cases that are easy to work out by hand.
+;;     assert True, "This prints if this assert fails 2 (also good for debugging!)"
